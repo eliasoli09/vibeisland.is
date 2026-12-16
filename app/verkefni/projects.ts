@@ -93,6 +93,19 @@ export const projects: readonly Project[] = [
     status: "Spurningaleikur",
     tags: ["Fótbolti", "Leikur", "Ísland"],
   },
+  {
+    number: "07",
+    slug: "last-club-standing",
+    title: "Last Club Standing",
+    description:
+      "Daglegur kosningaleikur á ensku með öllum 92 félögunum í fjórum efstu deildum Englands. Þú kýst eitt félag út á dag, talningin er leynileg og klukkan 20 á hverju kvöldi dettur eitt út. Eftir 92 daga stendur eitt eftir.",
+    href: "/last-club-standing",
+    viewerPath: "/last-club-standing",
+    preview: "/projects/last-club-standing/preview.png",
+    previewAlt: "Fótboltatreyjur enskra félaga hanga á snögum í búningsklefa við hlið skiltis með niðurtalningu",
+    status: "Daglegur kosningaleikur",
+    tags: ["Fótbolti", "Leikur", "England"],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project {
