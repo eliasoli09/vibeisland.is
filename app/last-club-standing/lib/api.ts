@@ -15,6 +15,8 @@ export type RevealRow = {
 export type GameState = {
   day: number;
   days: number;
+  /** When the first vote can be cast. */
+  opensAt?: number;
   endsAt: number;
   out: Record<string, number>;
   winner: string | null;
@@ -75,6 +77,7 @@ export const REASONS: readonly { id: string; label: string }[] = [
 export const reasonLabel = (id: string | null) => REASONS.find((r) => r.id === id)?.label;
 
 export const ERRORS: Record<string, string> = {
+  not_open: "Voting opens at midnight UK time, as Thursday 17 December begins. Come back then.",
   already_voted: "You have already voted today. Come back after the 8pm reveal.",
   already_guessed: "Your guess is already in.",
   vote_first: "Vote a club out first, then make your guess.",

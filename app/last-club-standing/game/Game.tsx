@@ -38,7 +38,8 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
   const last = state?.reveals[0];
   const winner = findClub(state?.winner);
   const isFinal = state ? state.day >= state.days - 1 : false;
-  const remaining = state && now !== null ? state.endsAt - now : null;
+  const early = now !== null && now < (state?.opensAt ?? 0);
+  const remaining = state && now !== null ? (early && state.opensAt ? state.opensAt : state.endsAt) - now : null;
   const counting = remaining !== null && remaining <= 0 && !winner;
 
   const needle = query.trim().toLowerCase();
@@ -75,7 +76,9 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
                         : `One club is voted out every night at 8pm. Every ${home.name} fan who votes for somebody else keeps this shirt on the peg.`
                       : isFinal
                         ? "The final, over two legs. Whoever has the most votes after both days is out."
-                        : "Vote one club out of English football. Every night at 8pm, the one with the most votes is gone."}
+                        : early
+                          ? "Voting opens at midnight UK time. The first of the 92 clubs is gone on Thursday 17 December at 8pm."
+                          : "Vote one club out of English football. Every night at 8pm, the one with the most votes is gone."}
                 </p>
                 {home && !winner && (
                   <div className={s.heroActions}>
@@ -96,14 +99,14 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
               </div>
               <div className={s.boardLabels}>
                 <span>Day</span>
-                <span aria-live="polite">{winner ? "Full time" : counting ? "Counting the votes" : "Until the reveal"}</span>
+                <span aria-live="polite">{winner ? "Full time" : counting ? "Counting the votes" : early ? "Until voting opens" : "Until the reveal"}</span>
               </div>
             </div>
           </div>
 
           <dl className={s.stats}>
             <div><dt>still standing</dt><dd>{left}</dd></div>
-            {state && state.votesToday > 0 && <div><dt>secret {state.votesToday === 1 ? "vote" : "votes"} today</dt><dd>{num(state.votesToday)}</dd></div>}
+            {state && !early && state.votesToday > 0 && <div><dt>secret {state.votesToday === 1 ? "vote" : "votes"} today</dt><dd>{num(state.votesToday)}</dd></div>}
             {me && me.streak > 0 && <div><dt>in a row for you</dt><dd>{me.streak}</dd></div>}
             {last && (
               <div className={s.statLast}>
@@ -176,7 +179,7 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
                     </li>
                   ))}
                 </ol>
-              ) : <p className={s.note}>No fans have voted yet today. Put your club at the top.</p>}
+              ) : <p className={s.note}>{early ? "Voting opens at midnight UK time. Be first and put your club at the top." : "No fans have voted yet today. Put your club at the top."}</p>}
             </section>
           )}
 
@@ -192,7 +195,7 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
                     </li>
                   ))}
                 </ul>
-              ) : <p className={s.note}>The first vote of the day is still there for the taking.</p>}
+              ) : <p className={s.note}>{early ? "Every vote shows up here from midnight." : "The first vote of the day is still there for the taking."}</p>}
             </section>
           )}
 
@@ -219,7 +222,9 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
       {state && !winner && (
         <div className={s.dock}>
           <div className={s.wrap}>
-            {!me?.vote ? (
+            {early && !me?.vote ? (
+              <p><b>Voting opens at midnight</b> UK time. Choose your target.</p>
+            ) : !me?.vote ? (
               <p><b>Tap a shirt</b> to vote that club out</p>
             ) : !me.guess ? (
               <>
@@ -237,7 +242,7 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
       )}
 
       {pickedClub && state && (
-        <ClubSheet key={pickedClub.id} club={pickedClub} state={state} me={me} supports={focus ?? ""}
+        <ClubSheet key={pickedClub.id} club={pickedClub} state={state} early={early} me={me} supports={focus ?? ""}
           onVote={vote} onGuess={guess} onPickGuess={toRacks} onClose={() => setPicked(null)} />
       )}
       {state && !pickedClub && (showReveal || unseen) && last && (
