@@ -134,5 +134,6 @@
     else if (s === "gisk") { if (k === "j") rett(); else if (k === "n") rangt(); }
   });
   P.byrja($("peysa")); upphaf(); saekja().catch(function () {});
+  if (window.__snemma) hefja(window.__snemma);
   window.__volva = { stada: function () { return { skjar: app.dataset.skjar, S: S, nu: nu, vel: vel, D: D, T: T }; } };
 })();
