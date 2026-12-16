@@ -13,6 +13,8 @@ import s from "./lcs.module.css";
 type Props = {
   club: Club;
   state: GameState;
+  /** Voting has not opened yet. */
+  early: boolean;
   me: Me | null;
   supports: string;
   onVote: (club: string, fan: string | null, reason: string | null) => Promise<string | null>;
@@ -23,7 +25,7 @@ type Props = {
 
 const NONE = "none";
 
-export function ClubSheet({ club, state, me, supports, onVote, onGuess, onPickGuess, onClose }: Props) {
+export function ClubSheet({ club, state, early, me, supports, onVote, onGuess, onPickGuess, onClose }: Props) {
   const [fan, setFan] = useState(() => savedFan.get() ?? supports);
   const [reason, setReason] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
@@ -57,6 +59,16 @@ export function ClubSheet({ club, state, me, supports, onVote, onGuess, onPickGu
       <>
         <p className={s.lead}>Voted out on day {outDay}, with {plural(left, "club")} still standing today.</p>
         <Count reveal={reveal} />
+      </>
+    );
+  } else if (early && !me?.vote) {
+    body = (
+      <>
+        <p className={s.lead}>Voting opens at midnight UK time. The first club goes on Thursday 17 December at 8pm.</p>
+        <p className={s.ask}>Want {club.name} out first? Start rounding people up.</p>
+        <Share label="Tell your mates" url={`${SITE}${PATH}`}
+          text={`Voting opens at midnight: 92 English clubs, and the most-voted one is out every night at 8pm. I'm going for ${club.name} first. Who are you voting out?`} />
+        <Reminder />
       </>
     );
   } else if (!me?.vote) {
