@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const here = import.meta.url;
@@ -248,5 +248,37 @@ test("static Norðurljós app is a complete document with all its scripts", () =
   for (const script of ["data/cgm.js", "data/land.js", "data/iceland.js", "js/gl.js", "js/astro.js", "js/sky.js", "js/sun.js", "js/magneto.js", "js/atmos.js", "js/globe.js", "js/iceland.js", "js/app.js"]) {
     assert.match(staticAuroraSource, new RegExp(`src="${script}"`));
     assert.ok(existsSync(fileUrl(`../../public/projects/nordurljos/${script}`)), `expected ${script}`);
+  }
+});
+
+const xiPageSource = readIfPresent("./byrjunarlid/page.tsx");
+const xiGameSource = readIfPresent("./byrjunarlid/game/XiGame.tsx");
+const xiMatchesUrl = fileUrl("./byrjunarlid/lib/matches/");
+
+test("Byrjunarliðið is registered as the fifth project", () => {
+  assert.match(projectsSource, /number: "05",\s*slug: "byrjunarlid"/);
+  assert.match(projectsSource, /href: "\/verkefni\/byrjunarlid"/);
+  assert.ok(existsSync(fileUrl("../../public/projects/byrjunarlid/preview.png")), "expected a preview image");
+  assert.match(xiPageSource, /Til baka í verkefni/);
+  assert.match(xiPageSource, /<XiGame \/>/);
+});
+
+test("Byrjunarliðið shares links to this site, not the old one", () => {
+  assert.match(xiGameSource, /https:\/\/www\.vibeisland\.is\/verkefni\/byrjunarlid/);
+  assert.doesNotMatch(xiGameSource, /vercel\.app|@\/lib/);
+});
+
+test("every Byrjunarliðið match is listed and has two full elevens", () => {
+  const index = readFileSync(new URL("index.ts", xiMatchesUrl), "utf8");
+  const files = readdirSync(xiMatchesUrl).filter((name) => name.endsWith(".json"));
+  assert.equal(files.length, 69);
+  for (const file of files) {
+    assert.ok(index.includes(`'./${file}'`), `${file} is missing from index.ts`);
+    const match = JSON.parse(readFileSync(new URL(file, xiMatchesUrl), "utf8"));
+    for (const side of ["home", "away"]) {
+      const numbers = new Set(match[side].players.map((p) => p.number));
+      assert.equal(numbers.size, 11, `${file} ${side}`);
+      for (const p of match[side].players) assert.match(p.word, /^[A-ZÞÐÆÖ]+$/, `${file} ${p.name}`);
+    }
   }
 });

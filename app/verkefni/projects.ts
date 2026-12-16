@@ -67,6 +67,19 @@ export const projects: readonly Project[] = [
     status: "Gagnvirkur fræðsluvefur",
     tags: ["Svefn", "Líkaminn", "Three.js"],
   },
+  {
+    number: "05",
+    slug: "byrjunarlid",
+    title: "Byrjunarliðið",
+    description:
+      "Manstu byrjunarliðið? Frægir fótboltaleikir úr sögunni, íslenskir og erlendir: giskaðu á úrslitin og finndu alla ellefu í byrjunarliðinu, einn leikmann í einu. Nýr leikur á hverjum degi.",
+    href: "/verkefni/byrjunarlid",
+    viewerPath: "/verkefni/byrjunarlid",
+    preview: "/projects/byrjunarlid/preview.png",
+    previewAlt: "Fótboltavöllur með ellefu treyjum þar sem nöfn leikmanna eru falin",
+    status: "Daglegur fótboltaleikur",
+    tags: ["Fótbolti", "Leikur", "Ísland"],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project {
