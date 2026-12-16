@@ -108,6 +108,10 @@
     </main>
   </div>
 </div>
+<script>
+/* Geymir val á ham ef snert er áður en leikur.js er komin yfir netið. */
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-hamur]"); if (b && !window.__volva) { window.__snemma = b.dataset.hamur; document.getElementById("app").dataset.skjar = "bid"; } });
+</script>
 <script src="vel.js"></script>
 <script src="peysa.js"></script>
 <script src="leikur.js"></script>

@@ -295,6 +295,11 @@ test("Boltavölvan is registered and complete", () => {
   }
 });
 
+test("Boltavölvan remembers a mode tapped before its script has loaded", () => {
+  assert.match(readFileSync(volvaUrl("index.html"), "utf8"), /window\.__snemma = b\.dataset\.hamur/);
+  assert.match(readFileSync(volvaUrl("leikur.js"), "utf8"), /if \(window\.__snemma\) hefja\(window\.__snemma\)/);
+});
+
 test("Boltavölvan finds its answers within the published number of questions", async () => {
   await import(volvaUrl("vel.js"));
   const data = JSON.parse(readFileSync(volvaUrl("gogn.json"), "utf8"));
