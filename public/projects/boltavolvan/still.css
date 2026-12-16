@@ -1,0 +1,101 @@
+@font-face{font-family:"Caprasimo";src:url(letur/Caprasimo-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(letur/SchibstedGrotesk-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--lupina:#3b3a86;--djup:#2b2a68;--ull:#f3f0e8;--svart:#221c38;--soley:#f9c22e;--mold:#c9c7ea;--titill:"Caprasimo",Georgia,serif;--texti:"Schibsted Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--lupina);color:var(--ull);font:400 1.0625rem/1.5 var(--texti);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2{font-family:var(--titill);font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--soley);outline-offset:3px}
+#efni:focus{outline:none}
+#app{min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip}
+.haus{display:flex;align-items:center;gap:1rem;padding:.75rem clamp(1rem,4vw,2.5rem);min-height:3.5rem;position:relative;z-index:2}
+.haus #nordar{margin-left:auto}
+.merki{background:none;border:0;padding:.25rem 0;font-family:var(--titill);font-size:1.25rem}
+.teljari,.tengill,.merki{white-space:nowrap}
+.teljari{color:var(--mold);font-weight:600}
+.tengill{background:none;border:0;padding:.5rem 0;color:var(--mold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+
+.svid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:clamp(1rem,4vw,4rem);max-width:78rem;width:100%;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.volva{position:sticky;bottom:0;align-self:end;justify-self:center;width:min(100%,calc((100dvh - 4.5rem)*.936),34rem);aspect-ratio:440/470}
+.volva canvas,.volva svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#efni{align-self:center;padding:1rem 0 2.5rem;min-width:0}
+#efni>section{display:none}
+#app[data-skjar=byrjun] [data-s=byrjun],#app[data-skjar=bid] [data-s=bid],#app[data-skjar=spurn] [data-s=spurn],#app[data-skjar=gisk] [data-s=gisk],#app[data-skjar=vann] [data-s=vann],#app[data-skjar=tap] [data-s=tap],#app[data-skjar=nord] [data-s=nord]{display:block}
+.smatt{font-size:.9rem;color:var(--mold);max-width:34rem}
+.s-byrjun h1{font-size:clamp(3rem,7.4vw,6.25rem);line-height:.95;letter-spacing:-.01em}
+.inngangur{font-size:clamp(1.0625rem,1.5vw,1.3rem);max-width:31rem;margin:1.25rem 0 1.75rem}
+.hamir{display:grid;grid-template-columns:1fr 1fr;gap:.875rem;max-width:34rem;margin-bottom:1.25rem}
+.hamir button{text-align:left;border:0;border-radius:1.125rem;padding:1.125rem 1.25rem 1.25rem;background:var(--soley);color:var(--svart);display:flex;flex-direction:column;gap:.5rem;transition:transform .15s}
+.hamir button+button{background:var(--ull)}
+
+.hamir b{font:400 clamp(1.5rem,2.6vw,2.1rem)/1 var(--titill)}
+.hamir span{font-size:.9375rem;line-height:1.35}
+.s-spurn h2{font-size:clamp(1.65rem,3.5vw,3rem);min-height:3.3em;display:flex;align-items:end;max-width:17em}
+.svor{display:grid;grid-template-columns:repeat(6,1fr);gap:.625rem;margin:1.5rem 0 .75rem;max-width:34rem}
+.svor button{border:0;border-radius:.875rem;min-height:3.5rem;padding:.5rem .4rem;font-weight:600;line-height:1.15;transition:transform .12s,background-color .15s}
+.svor button:active,.hamir button:active{transform:scale(.97)}
+.svor .ja,.svor .nei{grid-column:span 3;font:400 1.5rem/1 var(--titill);min-height:4.25rem}
+.ja{background:var(--soley);color:var(--svart)}
+.nei{background:var(--svart);color:var(--ull)}
+.mja{grid-column:span 2;background:var(--djup);color:var(--ull)}
+.radir{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}
+.s-spurn .smatt{margin-top:.5rem}
+.fyrir{font-size:1.125rem;color:var(--mold);font-weight:600;margin-bottom:.5rem}
+.s-gisk h2,.s-vann h2{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1;overflow-wrap:break-word}
+.um{margin-top:1rem;font-size:1.125rem;max-width:34rem}
+.um ul{list-style:none;margin:0;padding:0}.um li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0}
+.um li span:last-child{color:var(--mold);text-align:right}
+.tolur{display:grid;gap:.75rem;margin:1.25rem 0 1.5rem;padding:1.1rem 1.25rem;background:var(--djup);border-radius:1.125rem;max-width:34rem}
+.tolur div{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:baseline}
+.tolur dt{line-height:1.35}.tolur dd{margin:0;font:400 1.6rem/1 var(--titill);color:var(--soley);font-variant-numeric:tabular-nums}
+.adal,.auka{border:0;border-radius:.875rem;min-height:3.25rem;padding:.6rem 1.4rem;font-weight:700;background:var(--soley);color:var(--svart)}
+.auka{background:var(--djup);color:var(--ull)}
+.s-tap h2,.s-nord h2,.s-bid h2{font-size:clamp(2rem,4.4vw,3.5rem);margin-bottom:.75rem}
+.s-bid .adal{margin-top:1rem}
+.s-tap label{display:block;margin:1.25rem 0 .35rem;font-weight:600}
+.s-tap input{width:100%;max-width:34rem;min-height:3.25rem;border:0;border-radius:.875rem;background:var(--ull);color:var(--svart);padding:.5rem 1rem;font-size:1.125rem}
+.listi{list-style:none;margin:.6rem 0 1.25rem;padding:0;max-width:38rem}
+.listi button{display:flex;width:100%;justify-content:space-between;gap:1rem;text-align:left;background:none;border:0;border-radius:.6rem;padding:.6rem .75rem;margin-left:-.75rem}
+
+.listi small,.nordlisti small{color:var(--mold);font-size:.9rem;text-align:right;flex:none;max-width:55%}
+#uppgjor{max-width:36rem;margin-bottom:1.25rem}#uppgjor h3{font:400 1.5rem/1.15 var(--titill);margin:0 0 .4rem}#uppgjor ul{margin:.5rem 0 0;padding-left:1.1rem}#uppgjor li{margin:.35rem 0}
+.flipar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 .85rem}
+.flipar button{border:0;border-radius:.75rem;min-height:2.75rem;padding:.4rem .95rem;background:var(--djup);font-weight:600}
+.flipar [aria-selected=true]{background:var(--ull);color:var(--svart)}
+.nordlisti{max-height:min(46vh,26rem);overflow:auto;padding-right:.75rem;scrollbar-color:#7a78bd transparent}
+.nordlisti li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.55rem 0;align-items:baseline}
+.nordlisti b{font-weight:700}.nordlisti em{font-style:normal;font:400 1.15rem/1 var(--titill);color:var(--soley);text-align:right}
+.nordlisti small{grid-column:1/-1;text-align:left;max-width:none}
+
+/* völvan */
+.skott{transform-box:view-box;transform-origin:240px 30px;animation:ruggast 5s ease-in-out infinite}
+.bolti{transform-box:view-box}
+.hugsar .skott{animation:sveifla .7s ease-in-out 1}
+.augu-opin{opacity:0}.serd .augu-opin{opacity:1}.serd .augu-lokud{opacity:0}.serd .brunir{transform:translateY(-6px)}
+.brunir{transition:transform .25s}
+@keyframes ruggast{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes sveifla{0%,100%{transform:rotate(-2deg)}30%{transform:rotate(11deg)}65%{transform:rotate(-8deg)}}
+
+@media (max-width:760px){
+  .svid{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:0}
+  .volva{position:relative;width:min(68vw,calc((100dvh - 27.5rem)*.936));min-width:10rem;margin-bottom:-.25rem}
+  #efni{align-self:start;width:100%;padding:0 0 1.5rem;position:relative}
+  .haus{padding-top:.4rem;padding-bottom:.1rem;min-height:2.75rem}
+  .s-byrjun h1{font-size:clamp(2.6rem,14.2vw,4rem);margin-top:.5rem}
+  .inngangur{margin:.75rem 0 1rem;line-height:1.42}
+  .hamir{gap:.625rem;margin-bottom:.75rem}.hamir button{padding:.9rem 1rem}
+  .s-spurn h2{min-height:3.3em;align-items:center;font-size:clamp(1.4rem,6.6vw,1.9rem)}
+  .svor{margin:.75rem 0 .35rem;gap:.5rem}.svor .ja,.svor .nei{min-height:3.75rem}.svor button{min-height:3rem}
+  .radir{justify-content:space-between}
+  .s-gisk,.s-vann{padding-top:.75rem}
+  #app[data-skjar=nord] .volva,#app[data-skjar=tap] .volva{display:none}
+  #app[data-skjar=spurn] #nordar,#app[data-skjar=gisk] #nordar{display:none}
+  .nordlisti{max-height:none;overflow:visible;padding-right:0}
+}
+@media (max-width:760px) and (max-height:600px){.volva{width:9.5rem;min-width:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (hover:hover){.tengill:hover{color:#fff}.hamir button:hover{transform:translateY(-3px)}.ja:hover{background:#ffd25c}.nei:hover{background:#332a52}.mja:hover{background:#4c4aa0}.adal:hover{background:#ffd25c}.auka:hover{background:#4c4aa0}.listi button:hover{background:var(--djup)}}

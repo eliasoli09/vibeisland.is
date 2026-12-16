@@ -282,3 +282,39 @@ test("every Byrjunarliðið match is listed and has two full elevens", () => {
     }
   }
 });
+
+const volvaPageSource = readIfPresent("./boltavolvan/page.tsx");
+const volvaUrl = (file) => fileUrl(`../../public/projects/boltavolvan/${file}`);
+
+test("Boltavölvan is registered and complete", () => {
+  assert.match(projectsSource, /slug: "boltavolvan",\s*title: "Boltavölvan"/);
+  assert.match(volvaPageSource, /Til baka í verkefni/);
+  assert.match(volvaPageSource, /<ProjectEmbed src=\{project\.viewerPath\}/);
+  for (const file of ["index.html", "still.css", "vel.js", "peysa.js", "leikur.js", "gogn.json", "tolur.json", "preview.png", "letur/Caprasimo-latin.woff2", "letur/SchibstedGrotesk-latin.woff2"]) {
+    assert.ok(existsSync(volvaUrl(file)), `expected ${file}`);
+  }
+});
+
+test("Boltavölvan finds its answers within the published number of questions", async () => {
+  await import(volvaUrl("vel.js"));
+  const data = JSON.parse(readFileSync(volvaUrl("gogn.json"), "utf8"));
+  const stats = JSON.parse(readFileSync(volvaUrl("tolur.json"), "utf8"));
+  const { Vel, FRAE } = globalThis.Volva;
+  for (const [mode, ranges, step] of [["leikmadur", stats.hl, 97], ["mark", stats.hg, 1201]]) {
+    const engine = new Vel(data, mode);
+    assert.equal(engine.N, stats[mode].fjoldi);
+    for (let i = 0; i < engine.N; i += step) {
+      const state = engine.nyr(i % FRAE);
+      for (;;) {
+        const next = engine.naest(state);
+        if (next.gisk === i) break;
+        assert.ok(!next.tomt && state.gisk < stats[mode].maxgisk, `${mode} ${i} was not found`);
+        if (next.q) engine.svara(state, next.q, engine.satt(next.q, i));
+        else engine.rangt(state, next.gisk);
+      }
+      const [low, high] = [ranges.charCodeAt(2 * i) - 48, ranges.charCodeAt(2 * i + 1) - 48];
+      assert.ok(state.n >= low && state.n <= high, `${mode} ${i}: ${state.n} is outside ${low}-${high}`);
+      assert.ok(low >= stats[mode].min && high <= stats[mode].max);
+    }
+  }
+});

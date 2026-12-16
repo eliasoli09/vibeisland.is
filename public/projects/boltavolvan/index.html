@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boltavölvan</title>
+<meta name="description" content="Hugsaðu þér leikmann eða mark úr efstu deild karla frá 1985. Boltavölvan finnur svarið með já- og nei-spurningum.">
+<meta name="theme-color" content="#3b3a86">
+<link rel="preload" href="letur/Caprasimo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='21' fill='%23f9c22e'/%3E%3Cpath d='M23 14l8.600 6.200-3.300 10.100h-10.600l-3.300-10.100z' fill='%23221c38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="still.css">
+</head>
+<body>
+<div id="app" data-skjar="byrjun">
+  <header class="haus">
+    <button id="heim" class="merki" type="button" hidden>Boltavölvan</button>
+    <p id="teljari" class="teljari" aria-live="off" hidden></p>
+    <button id="nordar" class="tengill" type="button">Mestu nördarnir</button>
+  </header>
+
+  <div class="svid">
+    <div class="volva" id="volva" aria-hidden="true">
+      <canvas id="peysa" width="880" height="940"></canvas>
+      <svg viewBox="0 0 440 470">
+        <g class="flettur" fill="none" stroke-linecap="round">
+          <path d="M176 118 C160 160 158 205 152 262" stroke="#8f8ca0" stroke-width="19"/>
+          <path d="M264 118 C280 160 282 205 288 262" stroke="#8f8ca0" stroke-width="19"/>
+          <path d="M170 140l14 10m-18 10l14 10m-16 10l14 10m-16 11l14 9m-16 11l14 9m-16 11l14 9M270 140l-14 10m18 10l-14 10m16 10l-14 10m16 11l-14 9m16 11l-14 9m16 11l-14 9" stroke="#b9b6c8" stroke-width="5"/>
+          <path d="M145 254l14 3M295 254l-14 3" stroke="#f5b81c" stroke-width="8"/>
+          <path d="M152 266l-5 18m5 -18l3 19m-3 -19l10 16M288 266l5 18m-5 -18l-3 19m3 -19l-10 16" stroke="#8f8ca0" stroke-width="5"/>
+        </g>
+        <path d="M201 150h38v26c-10 12-28 12-38 0z" fill="#dda483"/>
+        <ellipse cx="220" cy="116" rx="45" ry="51" fill="#f0c1a0"/>
+        <circle cx="193" cy="135" r="8" fill="#e58d77" opacity=".55"/><circle cx="247" cy="135" r="8" fill="#e58d77" opacity=".55"/>
+        <g class="augu-lokud" fill="none" stroke="#2b2440" stroke-width="4" stroke-linecap="round"><path d="M192 116c5 6 13 6 18 0M230 116c5 6 13 6 18 0"/></g>
+        <g class="augu-opin"><ellipse cx="201" cy="116" rx="9" ry="10" fill="#fff"/><ellipse cx="239" cy="116" rx="9" ry="10" fill="#fff"/><circle cx="201" cy="117" r="5" fill="#2b2440"/><circle cx="239" cy="117" r="5" fill="#2b2440"/></g>
+        <path d="M188 101c7-5 17-5 23-1M229 100c6-4 16-4 23 1" class="brunir" fill="none" stroke="#8f8ca0" stroke-width="5" stroke-linecap="round"/>
+        <path d="M219 122c-3 7-5 11 2 12" fill="none" stroke="#c98a6b" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="munnur" d="M207 148c8 5 18 5 26 0" fill="none" stroke="#8d4038" stroke-width="4" stroke-linecap="round"/>
+        <path d="M170 96c0-44 22-67 50-67s50 23 50 67c-13-13-30-19-50-19s-37 6-50 19z" fill="#2b2440"/>
+        <path d="M170 96c13-13 30-19 50-19s37 6 50 19l-1 8c-13-12-30-17-49-17s-36 5-49 17z" fill="#463c66"/>
+        <g class="skott"><path d="M214 34c20-22 62-18 78 8 6 12 8 24 8 38" fill="none" stroke="#2b2440" stroke-width="13" stroke-linecap="round"/>
+          <path d="M296 70h9" stroke="#f5b81c" stroke-width="7" stroke-linecap="round"/>
+          <g class="bolti" transform="translate(300 106)"><circle r="23" fill="#fff" stroke="#2b2440" stroke-width="2.5"/><path d="M0-9l8.600 6.200-3.300 10.100h-10.600l-3.300-10.100z" fill="#2b2440"/><path d="M0-9v-13M8.600-2.800l12.300-4M5.300 7.300l7.600 10.500M-5.300 7.300l-7.600 10.500M-8.600-2.800l-12.300-4" stroke="#2b2440" stroke-width="2.5"/><path d="M-6-22l6 4 6-4M19-11l0 7 4 5M16 16l-6-1-3 7M-16 16l6-1 3 7M-19-11l0 7-4 5" fill="none" stroke="#2b2440" stroke-width="3.500"/></g></g>
+      </svg>
+    </div>
+
+    <main id="efni" tabindex="-1">
+      <section data-s="byrjun" class="s-byrjun">
+        <h1>Bolta&shy;völvan</h1>
+        <p class="inngangur">Hugsaðu þér mark eða leikmann úr efstu deild karla frá 1985. Völvan prjónar eina umferð við hverja spurningu og giskar þegar hún sér svarið.</p>
+        <div class="hamir">
+          <button type="button" data-hamur="mark"><b>Mark</b><span id="t-mark">Öll mörk deildarinnar frá 1985</span></button>
+          <button type="button" data-hamur="leikmadur"><b>Leikmaður</b><span id="t-leikmadur">Allir sem hafa spilað frá 1985</span></button>
+        </div>
+        <p class="smatt" id="heimild">Byggt á leikskýrslum KSÍ.</p>
+      </section>
+
+      <section data-s="bid" class="s-bid"><h2>Völvan fitjar upp …</h2><p id="bidtexti" class="smatt">Hún er að fletta í gegnum leikskýrslurnar.</p><button id="aftur-saekja" class="adal" type="button" hidden>Reyna aftur</button></section>
+
+      <section data-s="spurn" class="s-spurn">
+        <h2 id="spurning" aria-live="polite"></h2>
+        <div class="svor">
+          <button type="button" data-svar="ja" class="ja">Já</button>
+          <button type="button" data-svar="nei" class="nei">Nei</button>
+          <button type="button" data-svar="lja" class="mja">Líklega</button>
+          <button type="button" data-svar="oviss" class="mja">Veit ekki</button>
+          <button type="button" data-svar="lnei" class="mja">Líklega ekki</button>
+        </div>
+        <div class="radir"><button type="button" id="aftur" class="tengill">Breyta síðasta svari</button><button type="button" id="haetta" class="tengill">Byrja upp á nýtt</button></div>
+        <p class="smatt" id="abending"></p>
+      </section>
+
+      <section data-s="gisk" class="s-gisk">
+        <p class="fyrir" id="gisk-fyrir"></p>
+        <h2 id="gisk-nafn"></h2>
+        <div id="gisk-um" class="um"></div>
+        <div class="svor tvo"><button type="button" id="rett" class="ja">Já, rétt!</button><button type="button" id="rangt" class="nei">Nei, rangt</button></div>
+      </section>
+
+      <section data-s="vann" class="s-vann">
+        <p class="fyrir" id="vann-fyrir"></p>
+        <h2 id="vann-nafn"></h2>
+        <div id="vann-um" class="um"></div>
+        <dl id="vann-tolur" class="tolur"></dl>
+        <div class="radir"><button type="button" class="adal" data-aftur>Spila aftur</button><button type="button" id="deila" class="auka">Deila</button></div>
+        <p class="smatt" id="deilt" role="status"></p>
+      </section>
+
+      <section data-s="tap" class="s-tap">
+        <h2>Völvan rekur upp</h2>
+        <p id="tap-texti">Hún fann þetta ekki. Hvern varstu að hugsa um?</p>
+        <label for="leit">Nafn leikmannsins</label>
+        <input id="leit" type="search" autocomplete="off" spellcheck="false" placeholder="Til dæmis Ómar Torfason">
+        <ul id="nidurst" class="listi"></ul>
+        <div id="uppgjor"></div>
+        <div class="radir"><button type="button" class="adal" data-aftur>Spila aftur</button></div>
+      </section>
+
+      <section data-s="nord" class="s-nord">
+        <h2>Mestu nördarnir</h2>
+        <p id="nord-inn"></p>
+        <div class="flipar" role="tablist"><button role="tab" type="button" data-fl="ein" aria-selected="true">Ein mínúta</button><button role="tab" type="button" data-fl="erf" aria-selected="false">Erfiðastir</button><button role="tab" type="button" data-fl="skor" aria-selected="false">Skoruðu strax</button></div>
+        <p id="nord-sky" class="smatt"></p>
+        <ol id="nord-listi" class="listi nordlisti"></ol>
+        <div class="radir"><button type="button" class="adal" data-aftur>Til baka í leikinn</button></div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="vel.js"></script>
+<script src="peysa.js"></script>
+<script src="leikur.js"></script>
+</body>
+</html>
