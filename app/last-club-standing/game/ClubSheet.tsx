@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CLUBS, DIVISIONS, clubName, findClub, type Club } from "../lib/clubs";
-import { PATH, REASONS, SITE, errorText, type GameState, type Me } from "../lib/api";
+import { PATH, REASONS, SITE, errorText, votePost, type GameState, type Me } from "../lib/api";
 import { Count, plural } from "./Count";
 import { Kit } from "./Kit";
 import { Modal } from "./Modal";
@@ -120,7 +120,7 @@ export function ClubSheet({ club, state, early, me, supports, onVote, onGuess, o
           <div><dt>Going next</dt><dd>{clubName(me.guess)}</dd></div>
         </dl>
         <p className={s.ask}>One vote won&apos;t shift them. Get your mates in before the reveal.</p>
-        <Share label="Share your vote" url={`${SITE}${PATH}?d=${state.day}`}
+        <Share label="Share your vote" url={`${SITE}${PATH}?d=${state.day}`} post={votePost(voted)}
           text={`I just voted ${voted} out of English football. ${left > 2 ? `${left} clubs left, the most-voted one goes every night at 8pm.` : "Two clubs left, one final."} Who are you voting out?`} />
         <Reminder />
       </>

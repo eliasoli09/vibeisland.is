@@ -89,3 +89,13 @@ export const errorText = (code: string) => ERRORS[code] ?? "Your vote did not go
 
 export const SITE = "https://www.vibeisland.is";
 export const PATH = "/last-club-standing";
+
+/** The post X opens with after a vote. Carries its own link, so the line breaks stay as written. */
+export const votePost = (club: string) => `I’ve just voted to eliminate ${club} from Last Club Standing. 👋
+
+One club gets voted out every day until we find the most likeable club in English football. 🏆
+
+Think your club can survive? 👀
+
+Cast your vote 👇
+${SITE}${PATH}`;
