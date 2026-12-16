@@ -80,6 +80,19 @@ export const projects: readonly Project[] = [
     status: "Daglegur fótboltaleikur",
     tags: ["Fótbolti", "Leikur", "Ísland"],
   },
+  {
+    number: "06",
+    slug: "boltavolvan",
+    title: "Boltavölvan",
+    description:
+      "Hugsaðu þér mark eða leikmann úr efstu deild karla frá 1985. Boltavölvan spyr, prjónar eina umferð af lopapeysu við hvert svar og finnur rétta svarið meðal 2.868 leikmanna eða 14.591 marks.",
+    href: "/verkefni/boltavolvan",
+    viewerPath: "/projects/boltavolvan/index.html",
+    preview: "/projects/boltavolvan/preview.png",
+    previewAlt: "Völva með fótbolta í skotthúfunni og hálfprjónaða lopapeysu spyr já- og nei-spurningar",
+    status: "Spurningaleikur",
+    tags: ["Fótbolti", "Leikur", "Ísland"],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project {
