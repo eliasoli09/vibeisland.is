@@ -41,6 +41,8 @@
 .ledClock { flex: 1; min-width: 0; }
 .boardLabels { display: flex; gap: 18px; padding: 8px 16px 0; font-size: 14px; color: #c9d0d2; }
 .boardLabels span:first-child { width: 80px; flex: none; }
+.boardVotes { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 10px; padding: 10px 16px; border-radius: 12px; background: #060707; color: #c9d0d2; font-size: 16px; }
+.ledVotes { height: 28px; width: auto; flex: none; }
 
 .stats { display: flex; flex-wrap: wrap; gap: 8px 34px; }
 .stats div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 8px; }
@@ -178,6 +180,8 @@
   .boardFace { padding: 10px 14px; }
   .ledDay, .boardLabels span:first-child { width: 58px; }
   .boardLabels { padding: 6px 14px 0; font-size: 13px; }
+  .boardVotes { margin-top: 8px; padding: 8px 14px; font-size: 15px; }
+  .ledVotes { height: 24px; }
   .stats { gap: 4px 20px; }
   .stats dt { font-size: 14px; }
   .stats dd { font-size: 20px; }
