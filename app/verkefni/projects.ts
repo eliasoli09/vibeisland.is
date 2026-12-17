@@ -106,6 +106,19 @@ export const projects: readonly Project[] = [
     status: "Daglegur kosningaleikur",
     tags: ["Fótbolti", "Leikur", "England"],
   },
+  {
+    number: "08",
+    slug: "tikitakatoe",
+    title: "Tiki Taka Toe",
+    description:
+      "Níu reitir og níu leikmenn. Hver þarf að passa bæði við röðina og dálkinn: spilaði með FH og í Noregi, eða undir stjórn Heimis Hallgrímssonar og í Hollandi. Nýtt spjald á hverjum degi í þremur erfiðleikastigum, og endalaus leikur þar sem þú fyllir eins mörg spjöld og þú getur.",
+    href: "/verkefni/tikitakatoe",
+    viewerPath: "/verkefni/tikitakatoe",
+    preview: "/projects/tikitakatoe/preview.png",
+    previewAlt: "Spjald í límmiðaalbúmi með níu reitum þar sem leikmenn hafa verið límdir inn",
+    status: "Daglegur fótboltaleikur",
+    tags: ["Fótbolti", "Leikur", "Ísland"],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project {

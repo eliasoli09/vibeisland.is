@@ -1,0 +1,184 @@
+/* Opna í límmiðaalbúmi. Liturinn á síðunni segir hvaða erfiðleikastig er opið. */
+.sida {
+  --blek: #10183a; --blek-2: #10183ac7; --midi: #fffdf7; --rett: #0b7a43; --rangt: #b3122a;
+  min-height: 100%; color: var(--blek); background-color: var(--litur);
+  background-image: radial-gradient(var(--dokkur) 22%, transparent 24%);
+  background-size: 9px 9px;
+  font-family: var(--font-ttt-texti), system-ui, sans-serif; font-size: 16px; line-height: 1.45;
+  transition: background-color .35s;
+}
+.easy { --litur: #86cdf5; --dokkur: #74c2ee; --reitur: #5fb0df; }
+.medium { --litur: #ffc934; --dokkur: #fabf1f; --reitur: #eba90c; }
+.hard { --litur: #ff7d61; --dokkur: #f97054; --reitur: #e9593c; }
+
+.innra { max-width: 1120px; margin: 0 auto; padding: 30px 24px 56px; }
+.sida button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sida button:focus-visible, .sida summary:focus-visible { outline: 3px solid var(--blek); outline-offset: 3px; }
+.sida svg { display: block; }
+
+.haus { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; margin-bottom: 24px; }
+.titill { margin: 0; font-family: var(--font-ttt-display), sans-serif; font-weight: 400; font-size: clamp(34px, 5.4vw, 62px); line-height: .98; letter-spacing: -.015em; text-transform: uppercase; }
+.inngangur { margin: 10px 0 0; max-width: 46ch; font-size: 17px; }
+.hledsla { margin-top: 24px; }
+.val { display: grid; gap: 8px; justify-items: end; }
+
+.flipar { display: flex; border: 2px solid var(--blek); border-radius: 8px; overflow: hidden; background: #fff6; }
+.flipar button { min-height: 42px; padding: 0 16px; border: 0; background: transparent; font-weight: 700; font-size: 15px; }
+.flipar button + button { border-left: 2px solid var(--blek); }
+.flipar button:hover { background: #fff8; }
+.sida .flipar button[aria-pressed="true"] { background: var(--blek); color: #fff; }
+.sida .flipar button:focus-visible { outline-offset: -5px; }
+.sida .flipar button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+
+.bord { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+.album { min-width: 0; }
+.net { position: relative; display: grid; grid-template-columns: 128px repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(3, auto); gap: 10px; }
+
+.horn { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 4px 10px; line-height: 1.15; }
+.horn b { font-family: var(--font-ttt-mjo), sans-serif; font-size: 25px; font-weight: 800; }
+.horn span { font-size: 14px; }
+.skilyrdi { display: flex; align-items: center; text-align: center; flex-direction: column; min-width: 0; }
+.dalkur { justify-content: flex-end; padding-bottom: 4px; }
+.rod { justify-content: center; }
+.takn { width: 52px; margin-bottom: 5px; }
+.takn svg { width: 100%; }
+.heiti { font-family: var(--font-ttt-mjo), sans-serif; font-weight: 800; font-size: 22px; line-height: 1; max-width: 100%; hyphens: manual; overflow-wrap: break-word; }
+.undir { font-size: 13px; line-height: 1.2; margin-top: 2px; }
+
+.reitur { position: relative; display: grid; place-items: stretch; width: 100%; height: clamp(132px, calc((100dvh - 424px) / 3), 196px); padding: 0; border: 0; border-radius: 5px; background: var(--reitur); box-shadow: inset 0 0 0 2px #10183a38, inset 0 5px 0 #10183a1c; transition: background .15s; }
+.autt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--blek); }
+.autt svg { width: 30px; height: 30px; stroke-width: 2.6; transition: transform .2s; }
+.autt small { min-height: 1.2em; font-family: var(--font-ttt-mjo), sans-serif; font-size: 17px; font-weight: 600; line-height: 1.2; }
+@media (hover: hover) {
+  .reitur:hover:has(.autt) { background: var(--midi); }
+  .reitur:hover .autt svg { transform: scale(1.2); }
+}
+
+/* ── límmiðinn ── */
+.midi { position: relative; display: flex; flex-direction: column; margin: 3px; padding: 5px; border-radius: 4px; background: var(--midi); box-shadow: 0 1px 1px #10183a66, 0 5px 10px #10183a38; transform: rotate(var(--snua)); overflow: hidden; }
+.mynd { position: relative; flex: 1; min-height: 0; display: grid; place-items: end center; overflow: hidden; border-radius: 2px; background: linear-gradient(160deg, #e8eef6 0 48%, #cfdae8 48%); }
+.mynd svg { width: auto; height: 112%; max-width: none; margin-bottom: -10%; }
+.nafn { display: block; padding: 5px 2px 1px; font-family: var(--font-ttt-mjo), sans-serif; font-weight: 800; font-size: 21px; line-height: .95; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--blek); }
+.nafn[data-langt] { font-size: 18px; }
+.nafn small { display: block; font-size: 14px; font-weight: 600; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; min-height: 1.1em; }
+.midi[data-nyr] { animation: lima .42s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes lima { 0% { opacity: 0; transform: scale(1.55) rotate(-9deg); } 60% { opacity: 1; } 100% { transform: rotate(var(--snua)); } }
+
+/* glansmiði: prentuð perluáferð sem hreyfist hægt */
+.midi[data-perla] { background: linear-gradient(120deg, #fbe38a, #fff6cf 30%, #e9b93f 55%, #fff3bd 80%, #f0c85c); }
+.midi[data-perla] .mynd::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, #ff6ec455 0 12%, #ffe66d66 24%, #6effc255 38%, #5cc8ff66 52%, #b38bff55 66%, #ff6ec455 80%, #ffe66d66); background-size: 300% 100%; mix-blend-mode: hard-light; animation: glans 7s ease-in-out infinite alternate; }
+@keyframes glans { to { background-position: 100% 0; } }
+
+/* rangt gisk: miðinn festist ekki og dettur */
+.fellur { position: absolute; inset: 0; z-index: 3; display: grid; pointer-events: none; animation: fellur 1.15s cubic-bezier(.5, 0, .8, .4) both; }
+@keyframes fellur { 0% { transform: scale(1.3); opacity: 0; } 14%, 30% { transform: none; opacity: 1; } 38% { transform: rotate(-5deg); } 46% { transform: rotate(6deg); } 54% { transform: rotate(9deg) translateY(2%); } 100% { transform: rotate(46deg) translateY(150%); opacity: 0; } }
+
+.lina { grid-column: 2 / 5; grid-row: 2 / 5; position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.lina svg { width: 100%; height: 100%; animation: dofna 1.5s .2s both; }
+.lina line { stroke: #fff; stroke-width: 9; stroke-linecap: round; animation: teikna .75s .3s ease-in-out both; }
+.lina [data-lodrett] line { animation-name: teiknaNidur; }
+.lina i { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; border: 3px solid var(--blek); background: radial-gradient(circle at 50% 50%, var(--blek) 0 22%, #fff 24%); animation: rulla .75s .3s ease-in-out both, dofna 1.5s .2s both; }
+@keyframes teikna { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px); } }
+@keyframes teiknaNidur { from { clip-path: inset(-20px -20px 100% -20px); } to { clip-path: inset(-20px); } }
+@keyframes rulla { from { left: var(--x0); top: var(--y0); transform: rotate(0); } to { left: var(--x1); top: var(--y1); transform: rotate(540deg); } }
+@keyframes dofna { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+
+.bod { min-height: 52px; margin: 16px 0 0 138px; padding: 13px 16px; border-radius: 6px; background: var(--midi); font-weight: 600; line-height: 1.35; }
+.bod[data-teg="gott"] { color: var(--rett); }
+.bod[data-teg="vont"] { color: var(--rangt); }
+
+/* ── hliðin ── */
+.hlid { display: grid; gap: 26px; }
+.mal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-bottom: 2px solid var(--blek); padding-bottom: 16px; }
+.mal span { display: block; font-size: 14px; }
+.mal strong { display: inline-block; font-family: var(--font-ttt-display), sans-serif; font-weight: 400; font-size: 34px; line-height: 1.15; }
+.lif { animation: hopp .4s; }
+@keyframes hopp { 40% { transform: scale(1.3); } }
+
+.lok { scroll-margin: 20px; padding: 20px; border-radius: 8px; background: var(--blek); color: #fff; animation: lima2 .45s .2s both; }
+@keyframes lima2 { from { opacity: 0; transform: translateY(14px); } }
+.lok h2 { margin: 0; font-family: var(--font-ttt-display), sans-serif; font-weight: 400; font-size: 25px; line-height: 1.1; text-wrap: balance; }
+.lok p { margin: 8px 0 16px; }
+.takkar { display: flex; flex-wrap: wrap; gap: 10px; }
+.sida .adal { min-height: 46px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--blek); color: #fff; font-weight: 700; }
+.lok .adal { background: var(--litur) !important; color: var(--blek) !important; }
+.adal:hover { filter: brightness(1.08); }
+.auka { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 2px solid currentColor; border-radius: 6px; background: transparent; font-weight: 700; }
+.auka:hover:not(:disabled) { background: #ffffff59; }
+.lok .auka:hover { background: #ffffff24; }
+.auka:disabled { opacity: .5; cursor: not-allowed !important; }
+.auka svg { width: 18px; height: 18px; }
+
+.safn h2 { margin: 0 0 8px; font-size: 19px; font-weight: 800; }
+.safn dl { margin: 0 0 14px; }
+.safn dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #10183a4d; }
+.safn dd { margin: 0; font-family: var(--font-ttt-mjo), sans-serif; font-weight: 800; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.reglur summary { cursor: pointer; font-weight: 800; font-size: 17px; padding: 8px 0; }
+.reglur ul { margin: 4px 0 0; padding-left: 20px; font-size: 15px; }
+.reglur li { margin-bottom: 8px; }
+
+/* ── gluggar ── */
+.gluggi { width: min(520px, calc(100vw - 32px)); max-width: none; max-height: min(680px, calc(100dvh - 32px)); margin: 11vh auto auto; padding: 0; border: 0; border-radius: 10px; background: var(--midi); color: var(--blek); box-shadow: 0 24px 70px #10183a80; overflow: auto; animation: lima2 .22s both; }
+.gluggi::backdrop { background: #10183a99; }
+.gluggaInnra { padding: 20px; }
+.gluggaHaus { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+.gluggaHaus h2 { margin: 0; font-family: var(--font-ttt-display), sans-serif; font-weight: 400; font-size: 21px; line-height: 1.15; }
+.sida .loka { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: -6px -8px -6px 0; border: 0; border-radius: 50%; background: transparent; }
+.loka:hover { background: #10183a14 !important; }
+.glugga { margin: 0 0 12px; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.par span { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 6px; background: var(--litur); font-family: var(--font-ttt-mjo), sans-serif; font-weight: 800; font-size: 19px; line-height: 1.05; }
+.par i { flex: none; width: 32px; }
+.inntak { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 2px solid var(--blek); border-radius: 7px; background: #fff; }
+.inntak:focus-within { box-shadow: 0 0 0 3px var(--litur); }
+.inntak svg { flex: none; width: 20px; }
+.inntak input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: 18px; }
+.inntak input::placeholder { color: #5b6280; }
+.tillogur { list-style: none; margin: 8px 0 0; padding: 0; }
+.tillogur li { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 46px; padding: 0 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.tillogur li[aria-selected="true"] { background: var(--litur); }
+.tillogur li[aria-disabled] { opacity: .5; }
+.tillogur small { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hafnad { margin: 12px 0 0; font-weight: 600; color: var(--rangt); }
+.hjalp { margin-top: 14px; }
+.hjalp p { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; }
+.hjalp p svg { width: 20px; }
+.svor { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.svor li { padding: 7px 11px; border-radius: 5px; background: var(--litur); font-weight: 600; font-size: 15px; }
+.svor li[data-glans] { background: linear-gradient(120deg, #fbe38a, #fff6cf 35%, #e9b93f); }
+.svor small { margin-left: 7px; font-size: 13px; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .bord { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .val { justify-items: start; }
+}
+@media (max-width: 620px) {
+  .innra { padding: 20px 12px 40px; }
+  .haus { gap: 14px; margin-bottom: 16px; }
+  .inngangur { font-size: 16px; margin-top: 8px; }
+  .val { width: 100%; justify-items: stretch; }
+  .flipar button { flex: 1; padding: 0 6px; }
+  .net { grid-template-columns: 74px repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .horn { padding: 0 0 6px; }
+  .horn b { font-size: 19px; }
+  .horn span { font-size: 13px; }
+  .takn { width: 36px; margin-bottom: 4px; }
+  .heiti { font-size: 17px; }
+  .undir { font-size: 12px; }
+  .reitur { height: auto; aspect-ratio: 1 / 1.22; }
+  .autt svg { width: 24px; height: 24px; }
+  .autt small { font-size: 15px; }
+  .midi { margin: 2px; padding: 3px; }
+  .nafn { font-size: 16px; padding-top: 3px; }
+  .nafn[data-langt] { font-size: 13px; }
+  .nafn small { font-size: 12px; }
+  .bod { margin: 12px 0 0; }
+  .gluggi { width: calc(100vw - 16px); margin-top: 8px; max-height: calc(100dvh - 16px); }
+  .gluggaInnra { padding: 14px; }
+  .gluggaHaus { margin-bottom: 10px; }
+  .par span { font-size: 17px; padding: 7px 9px; gap: 8px; }
+  .par i { width: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sida *, .sida *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
+}
