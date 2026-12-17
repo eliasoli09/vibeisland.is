@@ -21,6 +21,8 @@ export type GameState = {
   out: Record<string, number>;
   winner: string | null;
   votesToday: number;
+  /** Every vote since day 1. */
+  votesTotal?: number;
   fans: [club: string, votes: number][];
   feed: { fan: string | null; club: string; reason: string | null; at: number }[];
   reveals: RevealRow[];

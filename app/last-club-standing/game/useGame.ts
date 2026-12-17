@@ -83,6 +83,7 @@ export function useGame(initial: GameState | null) {
       setState((prev) => prev && {
         ...prev,
         votesToday: prev.votesToday + 1,
+        votesTotal: (prev.votesTotal ?? prev.votesToday) + 1,
         feed: [{ fan, club, reason, at: Date.now() }, ...prev.feed].slice(0, 20),
       });
       return null;

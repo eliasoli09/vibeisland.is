@@ -40,6 +40,7 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
   const isFinal = state ? state.day >= state.days - 1 : false;
   const early = now !== null && now < (state?.opensAt ?? 0);
   const remaining = state && now !== null ? (early && state.opensAt ? state.opensAt : state.endsAt) - now : null;
+  const votes = state ? state.votesTotal ?? state.votesToday : null;
   const counting = remaining !== null && remaining <= 0 && !winner;
 
   const needle = query.trim().toLowerCase();
@@ -100,6 +101,10 @@ export function Game({ initial, focus }: { initial: GameState | null; focus?: st
               <div className={s.boardLabels}>
                 <span>Day</span>
                 <span aria-live="polite">{winner ? "Full time" : counting ? "Counting the votes" : early ? "Until voting opens" : "Until the reveal"}</span>
+              </div>
+              <div className={s.boardVotes} role="img" aria-label={votes === null ? "Votes cast: loading" : `${plural(votes, "vote")} cast so far`}>
+                <span>Votes cast</span>
+                <Led text={votes === null ? "------" : String(votes).padStart(6, " ")} color="#ffc23d" className={s.ledVotes} />
               </div>
             </div>
           </div>
