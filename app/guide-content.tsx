@@ -96,7 +96,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(74,222,128,0.28),transparent_34rem)]" />
         <div className="absolute inset-0 -z-10 bg-grid opacity-45" />
         <nav className="mx-auto flex max-w-6xl flex-col gap-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-white/62 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="transition hover:text-mint">
+          <Link href="/verkefni" className="transition hover:text-mint">
             {guide.backLabel}
           </Link>
           <Link href={guide.switchHref} className="text-mint transition hover:text-mint-soft">

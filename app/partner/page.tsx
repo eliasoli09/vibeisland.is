@@ -322,7 +322,7 @@ export default function PartnerPage() {
       <div className="absolute inset-0 -z-0 bg-grid opacity-70" />
       <div className="relative z-10 mx-auto max-w-7xl px-6 py-8 sm:px-10">
         <nav className="flex items-center justify-between gap-4">
-          <Link className="inline-flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-mint transition hover:text-mint-soft" href="/">
+          <Link className="inline-flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-mint transition hover:text-mint-soft" href="/verkefni">
             <ArrowLeft className="size-4" />
             {t.back}
           </Link>

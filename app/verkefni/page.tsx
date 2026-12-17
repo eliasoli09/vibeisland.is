@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { projects } from "./projects";
 import { ProjectPlay } from "./project-play";
 
@@ -18,13 +18,9 @@ export default function ProjectsPage() {
 
       <div className="relative mx-auto w-full max-w-7xl px-5 py-7 sm:px-8 lg:px-10">
         <nav className="flex items-center justify-between border-b border-mint/15 pb-6">
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white/70 transition hover:text-mint"
-          >
-            <ArrowLeft className="size-4 transition group-hover:-translate-x-1" />
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">
             Vibe Ísland
-          </Link>
+          </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
             {String(projects.length).padStart(2, "0")} verkefni
           </span>
