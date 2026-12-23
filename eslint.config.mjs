@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party and minified bundles served as static files:
+    "public/projects/svefnvelin/kreatin/vendor/**",
+    "public/projects/skidaleikur/assets/**",
   ]),
 ]);
 

@@ -119,6 +119,19 @@ export const projects: readonly Project[] = [
     status: "Daglegur fótboltaleikur",
     tags: ["Fótbolti", "Leikur", "Ísland"],
   },
+  {
+    number: "09",
+    slug: "skidaleikur",
+    title: "Ísland Skíðaleikur — Hlíðarfjall & Bláfjöll",
+    description:
+      "Þrívíður skíðaleikur í vafranum þar sem fjöllin eru byggð á raunverulegum hæðargögnum. Taktu stólalyftuna upp, renndu þér niður undir norðurljósum og safnaðu stigum fyrir brellur á Red Bull-stökkpöllunum. Spilaðu með lyklaborði eða fjarstýringu.",
+    href: "/verkefni/skidaleikur",
+    viewerPath: "/projects/skidaleikur/index.html",
+    preview: "/projects/skidaleikur/preview.png",
+    previewAlt: "Skíðamaður rennir sér niður Hlíðarfjall við hlið stólalyftu undir grænum norðurljósum",
+    status: "Gagnvirkur 3D leikur",
+    tags: ["Three.js", "Leikur", "Ísland"],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project {

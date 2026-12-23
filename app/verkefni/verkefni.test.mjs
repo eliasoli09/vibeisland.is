@@ -323,3 +323,35 @@ test("Boltavölvan finds its answers within the published number of questions", 
     }
   }
 });
+
+const skiPageSource = readIfPresent("./skidaleikur/page.tsx");
+const skiViewerSource = readIfPresent("./skidaleikur/skidaleikur-viewer.tsx");
+const skiUrl = (file) => fileUrl(`../../public/projects/skidaleikur/${file}`);
+
+test("Ísland Skíðaleikur is registered as the ninth project", () => {
+  assert.match(projectsSource, /number: "09",\s*slug: "skidaleikur",\s*title: "Ísland Skíðaleikur — Hlíðarfjall & Bláfjöll"/);
+  assert.match(projectsSource, /href: "\/verkefni\/skidaleikur"/);
+  assert.match(projectsSource, /viewerPath: "\/projects\/skidaleikur\/index\.html"/);
+  assert.match(skiPageSource, /Til baka í verkefni/);
+  assert.match(skiPageSource, /<SkidaleikurViewer src=\{project\.viewerPath\}/);
+});
+
+test("Ísland Skíðaleikur can use full screen, gamepads and the keyboard without trapping focus", () => {
+  assert.match(skiViewerSource, /allow="fullscreen; gamepad; autoplay"/);
+  assert.match(skiViewerSource, /requestFullscreen\(\)/);
+  assert.match(skiViewerSource, /addEventListener\("keydown", releaseTab, true\)/);
+  assert.match(skiViewerSource, /frame\.src = "about:blank"/);
+});
+
+test("static Ísland Skíðaleikur build is complete and uses relative paths", () => {
+  const html = readFileSync(skiUrl("index.html"), "utf8");
+  const assets = [...html.matchAll(/(?:src|href)="(\.?\/[^"]+)"/g)].map((match) => match[1]);
+  assert.ok(assets.length >= 2, "expected a script and a stylesheet");
+  for (const asset of assets) {
+    assert.ok(asset.startsWith("./"), `${asset} must be relative`);
+    assert.ok(existsSync(skiUrl(asset)), `expected ${asset}`);
+  }
+  for (const file of ["data/resorts.json", "models/skier.glb", "preview.png"]) {
+    assert.ok(existsSync(skiUrl(file)), `expected ${file}`);
+  }
+});
