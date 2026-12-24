@@ -39,7 +39,7 @@ p span{background:#101820;padding:2px 12px 4px}p span:empty{display:none}
 <script>
 (() => {
   const f = document.forms[0], inn = f.ord, tak = f.querySelector('button'), svar = document.querySelector('#svar span'), LYKILL = 'jolagjof-lykilord';
-  let skra; const saekja = () => skra ??= fetch('/jolagjof/gjof.bin?v=bc78a157c6').then((r) => { if (!r.ok) throw Error('net'); return r.arrayBuffer(); }).catch((e) => { skra = null; throw e; });
+  let skra; const saekja = () => skra ??= fetch('/jolagjof/gjof.bin?v=438cb06bb5').then((r) => { if (!r.ok) throw Error('net'); return r.arrayBuffer(); }).catch((e) => { skra = null; throw e; });
   saekja().catch(() => {});
   async function opna(ord) { // skráin er AES-dulkóðuð: 16 bæti salt, 12 bæti iv, svo gögnin
     const b = await saekja(), lyk = await crypto.subtle.importKey('raw', new TextEncoder().encode(ord), 'PBKDF2', false, ['deriveKey']);
