@@ -355,3 +355,43 @@ test("static Ísland Skíðaleikur build is complete and uses relative paths", (
     assert.ok(existsSync(skiUrl(file)), `expected ${file}`);
   }
 });
+
+const smaraPageSource = readIfPresent("./smaralind/page.tsx");
+const smaraViewerSource = readIfPresent("./smaralind/smaralind-viewer.tsx");
+const smaraUrl = (file) => fileUrl(`../../public/projects/smaralind/${file}`);
+
+test("Smáralind 3D: Jólaskotleikur is registered as the tenth project", () => {
+  assert.match(projectsSource, /number: "10",\s*slug: "smaralind",\s*title: "Smáralind 3D: Jólaskotleikur"/);
+  assert.match(projectsSource, /href: "\/verkefni\/smaralind"/);
+  assert.match(projectsSource, /viewerPath: "\/projects\/smaralind\/index\.html"/);
+  assert.match(smaraPageSource, /Til baka í verkefni/);
+  assert.match(smaraPageSource, /<SmaralindViewer src=\{project\.viewerPath\}/);
+});
+
+test("Smáralind can use full screen, gamepads, pointer lock and the keyboard", () => {
+  assert.match(smaraViewerSource, /allow="fullscreen; gamepad; autoplay; pointer-lock"/);
+  assert.match(smaraViewerSource, /requestFullscreen\(\)/);
+  assert.match(smaraViewerSource, /frame\.focus\(\{ preventScroll: true \}\)/);
+  // Tab shows the scoreboard in this game, so the page must not swallow it.
+  assert.doesNotMatch(smaraViewerSource, /stopImmediatePropagation/);
+  assert.match(smaraViewerSource, /frame\.src = "about:blank"/);
+});
+
+test("static Smáralind build is complete and uses paths that work under /projects/smaralind/", () => {
+  const html = readFileSync(smaraUrl("index.html"), "utf8");
+  const assets = [...html.matchAll(/(?:src|href)="(\.?\/[^"]+)"/g)].map((match) => match[1]);
+  assert.ok(assets.length >= 2, "expected a script and a stylesheet");
+  for (const asset of assets) {
+    assert.ok(asset.startsWith("./"), `${asset} must be relative`);
+    assert.ok(existsSync(smaraUrl(asset)), `expected ${asset}`);
+  }
+  for (const file of ["data/mall_layout.json", "models/astra/metasport.glb", "logos/hagkaup.svg", "preview.png"]) {
+    assert.ok(existsSync(smaraUrl(file)), `expected ${file}`);
+  }
+  const js = readdirSync(smaraUrl("assets")).filter((name) => name.endsWith(".js"));
+  assert.ok(js.length >= 1);
+  for (const name of js) {
+    const code = readFileSync(smaraUrl(`assets/${name}`), "utf8");
+    assert.doesNotMatch(code, /["'`]\/(models|logos|data|assets)\//, `${name} must not load files from the site root`);
+  }
+});

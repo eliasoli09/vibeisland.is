@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smáralind 3D: Jólaskotleikur</title>
+<meta name="description" content="Smáralind eftir lokun á aðventunni: liðabardagi, fánaleikur, sprengjuleikur og frjáls skoðunarferð í þrívídd." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23150a12'/%3E%3Cpath d='M16 4l2.6 8.2L27 9l-5.4 7L27 23l-8.4-3.2L16 28l-2.6-8.2L5 23l5.4-7L5 9l8.4 3.2z' fill='%23ffd48a'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-VMcAXQI_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cy37z1KZ.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Þrívíddarsýn af Smáralind"></canvas>
+<div id="vig"></div>
+<div id="load"><div class="ls"></div><p id="loadt">Kveiki á jólaljósunum</p></div>
+<main id="title" class="off">
+  <div class="panel" id="menu">
+    <h1>Smáralind 3D<span>Jólaskotleikur</span></h1>
+    <p class="lead">Búið er að loka, ljósin loga á trénu og bæði liðin eru mætt.</p>
+    <button data-mode="tdm" class="big hot"><b>Liðabardagi</b><i>5 gegn 5, fyrsta liðið í 30 dráp vinnur</i></button>
+    <button data-mode="ctf" class="big"><b>Fánaleikur</b><i>Náið rauða fánanum úr Garðinum þrisvar</i></button>
+    <button data-mode="sd" class="big"><b>Sprengjuleikur</b><i>Sókn eða vörn á svæðum A og B, eitt líf í lotu</i></button>
+    <button data-mode="explore" class="big"><b>Skoða Smáralind</b><i>Gakktu um hæðirnar þrjár í ró og næði</i></button>
+    <dl class="keys kbk"><div><dt>WASD</dt><dd>ganga</dd></div><div><dt>Shift</dt><dd>hlaupa</dd></div><div><dt>Bil</dt><dd>hoppa</dd></div><div><dt>C</dt><dd>krjúpa</dd></div><div><dt>R</dt><dd>hlaða</dd></div><div><dt>F</dt><dd>skoða vopn</dd></div><div><dt>B</dt><dd>vopn og skinn</dd></div><div><dt>Tab</dt><dd>stigatafla</dd></div></dl>
+    <dl class="keys pbk"><div><dt>Pinnar</dt><dd>ganga og líta</dd></div><div><dt data-pb="RT">RT</dt><dd>skjóta</dd></div><div><dt data-pb="LT">LT</dt><dd>miða</dd></div><div><dt data-pb="A">A</dt><dd>hoppa</dd></div><div><dt data-pb="B">B</dt><dd>krjúpa</dd></div><div><dt data-pb="X">X</dt><dd>hlaða</dd></div><div><dt data-pb="Y">Y</dt><dd>skipta um vopn</dd></div><div><dt data-pb="LS">LS</dt><dd>hlaupa</dd></div><div><dt data-pb="UP">UP</dt><dd>vopn og skinn</dd></div><div><dt data-pb="DOWN">DOWN</dt><dd>sprengja</dd></div><div><dt data-pb="VIEW">VIEW</dt><dd>stigatafla</dd></div><div><dt data-pb="MENU">MENU</dt><dd>hlé</dd></div></dl>
+  </div>
+  <div id="side">
+    <section class="panel slim" id="lo1" aria-label="Vopn og skinn"></section>
+    <section class="panel slim" id="mp" aria-label="Fjölspilun">
+      <h3>Fjölspilun</h3>
+      <div id="mpoff"><button id="mpHost" class="mini wide">Búa til herbergi</button><form id="mpForm"><input id="mpCode" placeholder="SMARA-4821" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Kóði herbergis" /><button class="mini" type="submit">Tengjast herbergi</button></form></div>
+      <div id="mpon" class="off"><output id="mpRoom"></output><button id="mpCopy" class="mini">Afrita kóða</button><button id="mpLeave" class="mini">Hætta</button></div>
+      <p id="mpStat"><i></i><span>Ótengt</span></p>
+    </section>
+  </div>
+</main>
+<section id="hud" class="off">
+  <div id="top" class="glass"><div class="tm b"><span id="pipB"></span><b id="scB">0</b></div><div class="mid"><b id="clock">3:00</b><small id="phase"></small></div><div class="tm r"><b id="scR">0</b><span id="pipR"></span></div></div>
+  <div id="obj"></div>
+  <div id="place" class="glass"><b id="hFloor">Hæð 1</b><span id="hStore"></span></div>
+  <div id="feed"></div>
+  <div id="ways"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i><em></em></div>
+  <div id="mark"><i></i><i></i><i></i><i></i></div>
+  <div id="dir"></div>
+  <div id="use" class="off"><span></span><s><u></u></s></div>
+  <div id="msg"></div><div id="tagged"></div><div id="dead" class="off"></div>
+  <div id="hp"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 21S3 14.6 3 8.6A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.6C21 14.600 12 21 12 21z"/></svg><b id="hpN">100</b><span id="hpBar"></span></div>
+  <div id="ammo"><div class="nm"><b id="wName"></b><i id="wSkin"></i></div><div class="ct"><span id="amBar"></span><b id="amN">30</b><small id="amR">120</small></div></div>
+  <nav id="land" class="glass"><button data-l="vetrargardur">Vetrargarður</button><button data-l="corridor">Miðgangur</button><button data-l="gardurinn">Garðurinn (2. hæð)</button><button data-l="floor3">3. hæð</button></nav>
+  <div id="map" class="glass"><canvas id="mapc" width="560" height="720"></canvas></div>
+  <div id="hint"></div>
+  <dl id="padhint" class="keys pbk"><div><dt data-pb="RT">RT</dt><dd>skjóta</dd></div><div><dt data-pb="LT">LT</dt><dd>miða</dd></div><div><dt data-pb="X">X</dt><dd>hlaða</dd></div><div><dt data-pb="Y">Y</dt><dd>vopn</dd></div><div><dt data-pb="A">A</dt><dd>hoppa</dd></div><div><dt data-pb="B">B</dt><dd>krjúpa</dd></div><div><dt data-pb="LS">LS</dt><dd>hlaupa</dd></div><div><dt data-pb="UP">UP</dt><dd>búnaður</dd></div><div><dt data-pb="MENU">MENU</dt><dd>hlé</dd></div></dl>
+</section>
+<section id="board" class="off"><div class="glass"><header><h2 id="bdT"></h2><p id="bdS"></p></header><div id="bdB"></div><div id="bdR"></div></div></section>
+<section id="arm" class="off"><div class="panel slim"><div id="lo2"></div><button id="armOk" class="mini wide">Loka (<span class="kbk">B</span><span class="pbk" data-pb="B">B</span>)</button></div></section>
+<section id="pause" class="off"><div class="panel"><h2>Hlé</h2><button id="pGo" class="big hot"><b>Halda áfram</b></button><button id="pArm" class="big"><b>Vopn og skinn</b></button><button id="pOut" class="big"><b>Aftur á forsíðu</b></button>
+  <dl class="keys kbk"><div><dt>WASD</dt><dd>ganga</dd></div><div><dt>Shift</dt><dd>hlaupa</dd></div><div><dt>Bil</dt><dd>hoppa</dd></div><div><dt>C</dt><dd>krjúpa</dd></div><div><dt>R</dt><dd>hlaða</dd></div><div><dt>F</dt><dd>skoða vopn</dd></div><div><dt>B</dt><dd>vopn og skinn</dd></div><div><dt>Tab</dt><dd>stigatafla</dd></div><div><dt>Esc</dt><dd>halda áfram</dd></div></dl>
+  <dl class="keys pbk"><div><dt>Pinnar</dt><dd>ganga og líta</dd></div><div><dt data-pb="RT">RT</dt><dd>skjóta</dd></div><div><dt data-pb="LT">LT</dt><dd>miða</dd></div><div><dt data-pb="A">A</dt><dd>hoppa</dd></div><div><dt data-pb="B">B</dt><dd>krjúpa</dd></div><div><dt data-pb="X">X</dt><dd>hlaða</dd></div><div><dt data-pb="Y">Y</dt><dd>skipta um vopn</dd></div><div><dt data-pb="LS">LS</dt><dd>hlaupa</dd></div><div><dt data-pb="UP">UP</dt><dd>vopn og skinn</dd></div><div><dt data-pb="DOWN">DOWN</dt><dd>sprengja</dd></div><div><dt data-pb="VIEW">VIEW</dt><dd>stigatafla</dd></div><div><dt data-pb="MENU">MENU</dt><dd>halda áfram</dd></div></dl>
+</div></section>
+<section id="over" class="off"><div class="panel"><h2 id="oHead"></h2><p id="oScore"></p><p id="oBest"></p><button id="oAgain" class="big hot"><b>Spila aftur</b></button><button id="oTitle" class="big"><b>Aftur á forsíðu</b></button></div></section>
+</body>
+</html>

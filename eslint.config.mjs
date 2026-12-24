@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // Third-party and minified bundles served as static files:
     "public/projects/svefnvelin/kreatin/vendor/**",
     "public/projects/skidaleikur/assets/**",
+    "public/projects/smaralind/assets/**",
   ]),
 ]);
 

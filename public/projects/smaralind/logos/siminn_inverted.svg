@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 200 171" width="1000" height="855">
+  <!-- Generator: Adobe Illustrator 29.7.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 8)  -->
+  <path d="M99.8,7.3c6.5-.2,11.7-2,11.6-4.1,0-2-5.4-3.5-11.8-3.2-6.5.2-11.7,2-11.6,4.1,0,2,5.4,3.5,11.8,3.2Z" fill="#fff"/>
+  <ellipse cx="99.6" cy="85.3" rx="16.5" ry="10" fill="#fff"/>
+  <ellipse cx="65.5" cy="21.4" rx="22.5" ry="10.5" transform="translate(3.2 50.9) rotate(-43.4)" fill="#fff"/>
+  <ellipse cx="61.8" cy="65.9" rx="15.5" ry="22.5" transform="translate(-26.7 47.8) rotate(-35.3)" fill="#fff"/>
+  <ellipse cx="102.6" cy="116" rx="11.7" ry="4.3" transform="translate(-4 3.7) rotate(-2)" fill="#fff"/>
+  <ellipse cx="103.8" cy="42.3" rx="21.8" ry="15.8" fill="#fff"/>
+  <ellipse cx="132.4" cy="102.9" rx="17.3" ry="8.5" transform="translate(-35.2 109.1) rotate(-40)" fill="#fff"/>
+  <ellipse cx="141.5" cy="66.4" rx="13.9" ry="21" transform="translate(-11.8 35.9) rotate(-13.9)" fill="#fff"/>
+  <path d="M32.3,145.9c-5.3-1.6-9-2.6-9-6.8s12.1-5.2,12.1,1.6h8.7c0-7.4-8.6-12-15.1-12s-14.1,3.7-14.1,10.7,5.3,10.5,10.5,12.3c5.2,1.8,11.7,3.6,11.7,7.5s-4.6,4.6-6.8,4.6-8.4-.2-8.4-6.8h-8.4c0,5.2,3.4,14.1,15,14.1s16.9-4.8,16.9-12.3-7.9-11.2-13.2-12.9Z" fill="#fff"/>
+  <rect x="51.7" y="140.7" width="6.9" height="29.7" fill="#fff"/>
+  <rect x="114.7" y="140.7" width="7.1" height="29.7" fill="#fff"/>
+  <polygon points="51.7 137.3 56.2 137.3 62.4 129.8 55.5 129.8 51.7 137.3" fill="#fff"/>
+  <path d="M140.8,139.7c-6.5,0-11.7,2.4-11.7,2.4v28.3h6.9v-23.9h0c6.3-1.1,10.8,0,10.8,4.6v19.3h7.2v-19.3c0-5.1-2.6-11.5-13.2-11.5Z" fill="#fff"/>
+  <path d="M173.2,139.7c-6.5,0-11.7,2.4-11.7,2.4v28.3h6.9v-23.9h0c6.3-1.1,10.8,0,10.8,4.6v19.3h7.2v-19.3c0-5.1-2.6-11.5-13.2-11.5Z" fill="#fff"/>
+  <path d="M97.2,139.7c-7,0-10,1.9-10.7,2.3-2-1.4-4.9-2.3-8.9-2.3-6.5,0-11.7,2.4-11.7,2.4v28.3h6.9v-23.9h0c6.3-1.1,10.8,0,10.8,4.6v19.3h7.2v-24c6.3-1,10.8,0,10.8,4.7v19.3h7.2v-21.4c-.3-2.8-4.1-9.4-11.6-9.4Z" fill="#fff"/>
+  <circle cx="118.3" cy="133.6" r="4" transform="translate(-52.6 82.2) rotate(-31.7)" fill="#fff"/>
+</svg>
