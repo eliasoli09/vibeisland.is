@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
       { source: "/verkefni/last-club-standing", destination: "/last-club-standing", permanent: false },
     ];
   },
+  async rewrites() {
+    // A password-locked, unlisted page: public/jolagjof holds only an encrypted file and the form that opens it.
+    return [{ source: "/jolagjof", destination: "/jolagjof/index.html" }];
+  },
 };
 
 export default nextConfig;
