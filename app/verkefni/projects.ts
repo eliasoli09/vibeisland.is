@@ -137,11 +137,11 @@ export const projects: readonly Project[] = [
     slug: "smaralind",
     title: "Smáralind 3D: Jólaskotleikur",
     description:
-      "Þrívíður jólaskotleikur í Smáralind eftir lokun á aðventunni. Spilaðu liðabardaga, fánaleik eða sprengjuleik og skoðaðu verslunarmiðstöðina með jólaljósunum. Hægt er að spila með lyklaborði og mús eða stýripinna, til dæmis PS5-stýripinna.",
+      "Þrívíður jólaskotleikur í Smáralind eftir lokun á aðventunni. Spilaðu liðabardaga, fánaleik eða sprengjuleik og skoðaðu verslunarmiðstöðina með jólaljósunum. Hægt er að spila með lyklaborði og mús, stýripinna (til dæmis PS5-stýripinna) eða á snertiskjá.",
     href: "/verkefni/smaralind",
     viewerPath: "/projects/smaralind/index.html",
     preview: "/projects/smaralind/preview.png",
-    previewAlt: "Leikmaður með rauðan M4-riffil horfir á stórt jólatré í miðri Smáralind, skreytt jólaljósum",
+    previewAlt: "Leikmaður með rauðan M4-riffil mætir vélmenni í bleikum hettugalla við stórt jólatré í miðri Smáralind",
     status: "Gagnvirkur 3D leikur",
     tags: ["Three.js", "Leikur", "Jól"],
   },

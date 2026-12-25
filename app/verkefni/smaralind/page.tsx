@@ -53,9 +53,9 @@ export default function SmaralindPage() {
             <FullscreenButton />
           </div>
         </div>
-        {/* the game has no touch controls */}
+        {/* the game draws its own touch buttons on phones and tablets */}
         <p className="mt-2 hidden text-xs leading-5 text-white/52 pointer-coarse:block">
-          Til að spila þarftu lyklaborð og mús eða stýripinna.
+          Á síma og spjaldtölvu birtast snertitakkar í leiknum. Best er að snúa tækinu á hlið.
         </p>
       </header>
 
