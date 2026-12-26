@@ -47,7 +47,7 @@ export default function SmaralindPage() {
             <p className="hidden max-w-md items-start gap-3 text-xs leading-5 text-white/52 lg:flex lg:text-right">
               <Gamepad2 className="mt-0.5 size-4 shrink-0 text-mint" />
               <span>
-                Stýrðu með <kbd>WASD</kbd> og músinni eða með stýripinna, til dæmis PS5-stýripinna. Smelltu í leikinn til að byrja og nota músina.
+                Notaðu <kbd>WASD</kbd> og mús eða spilaðu með stýripinna. Ýttu á <kbd>H</kbd> til að kveikja eða slökkva á hljóðinu.
               </span>
             </p>
             <FullscreenButton />
@@ -55,7 +55,7 @@ export default function SmaralindPage() {
         </div>
         {/* the game draws its own touch buttons on phones and tablets */}
         <p className="mt-2 hidden text-xs leading-5 text-white/52 pointer-coarse:block">
-          Á síma og spjaldtölvu birtast snertitakkar í leiknum. Best er að snúa tækinu á hlið.
+          Snúðu tækinu á hlið og notaðu snertitakkana. Hljóðstyrkinn finnurðu í stillingum leiksins.
         </p>
       </header>
 
