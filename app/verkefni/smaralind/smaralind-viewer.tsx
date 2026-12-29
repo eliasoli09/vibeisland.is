@@ -41,8 +41,9 @@ export function SmaralindViewer({ src, title }: { src: string; title: string }) 
       src={src}
       title={title}
       onLoad={prepare}
-      // pointer-lock lets the mouse look around; gamepad lets a controller, such as a PS5 one, play.
-      allow="fullscreen; gamepad; autoplay; pointer-lock"
+      // pointer-lock lets the mouse look around; gamepad lets a controller, such as a PS5 one, play;
+      // microphone is for the open microphone in online play, which stays off until the player opens it.
+      allow="fullscreen; gamepad; autoplay; pointer-lock; microphone"
       allowFullScreen
       className="block h-full w-full border-0 bg-[#150a12]"
     />

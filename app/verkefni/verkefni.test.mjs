@@ -368,8 +368,8 @@ test("Smáralind 3D: Jólaskotleikur is registered as the tenth project", () => 
   assert.match(smaraPageSource, /<SmaralindViewer src=\{project\.viewerPath\}/);
 });
 
-test("Smáralind can use full screen, gamepads, pointer lock and the keyboard", () => {
-  assert.match(smaraViewerSource, /allow="fullscreen; gamepad; autoplay; pointer-lock"/);
+test("Smáralind can use full screen, gamepads, pointer lock, the microphone and the keyboard", () => {
+  assert.match(smaraViewerSource, /allow="fullscreen; gamepad; autoplay; pointer-lock; microphone"/);
   assert.match(smaraViewerSource, /requestFullscreen\(\)/);
   assert.match(smaraViewerSource, /frame\.focus\(\{ preventScroll: true \}\)/);
   // Tab shows the scoreboard in this game, so the page must not swallow it.
